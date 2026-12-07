@@ -2,14 +2,11 @@ class Solution(object):
     def reverse(self, x):
         sign = -1 if x < 0 else 1
 
-        string = str(abs(x))
+        rev = str(abs(x))[::-1]
 
-        reverse = string[::-1]
+        limit = "2147483648" if sign == -1 else "2147483647"
 
-        result = int(reverse) * sign
+        if len(rev) > 10 or (len(rev) == 10 and rev > limit):
+            return 0
 
-        if result < -2**31 or result > 2**31 - 1:
-            return 0 
-        else:
-            return result
-        
+        return int(rev) * sign
