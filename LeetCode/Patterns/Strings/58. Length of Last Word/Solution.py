@@ -1,12 +1,14 @@
 class Solution(object):
     def lengthOfLastWord(self, s):
         count = 0
-        s1 = s.strip()
-        str1 = s1[::-1]
-        for ch in str1:
-            if ch.isalpha() and ch != ' ':
-                count +=1
+        for i in range(len(s)-1,-1,-1):
+            if s[i]==' ':
+                continue
+            elif s[i]!=' ' and s[i-1]==' ':
+                count+=1
+                return count 
             else:
-                return count
+                count+=1
+
         return count
         
