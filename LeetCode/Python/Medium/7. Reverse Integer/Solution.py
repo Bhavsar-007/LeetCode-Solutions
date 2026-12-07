@@ -3,11 +3,13 @@ class Solution(object):
         sign = -1 if x < 0 else 1
 
         string = str(abs(x))
+
         reverse = string[::-1]
 
-        limit = "2147483648" if sign == -1 else "2147483647"
+        result = int(reverse) * sign
 
-        if len(reverse) > 10 or (len(reverse) == 10 and reverse > limit):
-            return 0
-
-        return int(reverse) * sign
+        if result < -2**31 or result > 2**31 - 1:
+            return 0 
+        else:
+            return result
+        
