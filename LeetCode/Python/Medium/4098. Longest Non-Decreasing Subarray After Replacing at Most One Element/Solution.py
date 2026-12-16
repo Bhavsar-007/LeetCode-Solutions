@@ -1,24 +1,24 @@
 class Solution(object):
     def longestSubarray(self, nums):
-        longest_count = 1
-        prev_count = 0
         n = len(nums)
-        i = 0
+        left = [1] * n
+        right = [1] * n
 
-        while i < n:
-            count = 1
-            curr = i
+        longest_count = 1
 
-            while curr + 1 < n and nums[curr] <= nums[curr + 1]:
-                count += 1
-                curr += 1
+        for i in range(1, n):
+            if nums[i] >= nums[i-1]:
+                left[i] = left[i-1] + 1
 
-            longest_count = max(longest_count, min(n, count + 1))
+        for i in range(n-2, -1, -1):
+            if nums[i] <= nums[i+1]:
+                right[i] = right[i+1] + 1
 
-            if i > 0 and nums[i-1] <= nums[i]:
-                longest_count = max(longest_count, prev_count + count)
+        longest_count = min(n, max(left) + 1)
 
-            prev_count = count
-            i = curr + 1
+        for i in range(1, n-1):
+            if nums[i-1] <= nums[i+1]:
+                count = left[i-1] + right[i+1] + 1
+                longest_count = max(longest_count, count)
 
         return longest_count
