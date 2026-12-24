@@ -1,13 +1,15 @@
-class Solution(object):
-    def searchInsert(self, nums, target):
-        l,r = 0,len(nums)
+class Solution:
+    def searchInsert(self, nums,target):
+        l, r = 0, len(nums)
 
         while l < r:
-            m = (l+r)//2
+            m = (l + r) // 2
+
             if nums[m] == target:
                 return m
             elif nums[m] > target:
                 r = m
             else:
-                l = m +1       
+                l = m + 1
+
         return l
