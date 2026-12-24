@@ -8,7 +8,7 @@
 Array, Two Pointers, Dynamic Programming, Stack, Monotonic Stack
 
 ### 🚀 Performance
-- **Runtime:** 57 ms
+- **Runtime:** 4 ms
 - **Memory:** 21.2 MB
 
 ---
