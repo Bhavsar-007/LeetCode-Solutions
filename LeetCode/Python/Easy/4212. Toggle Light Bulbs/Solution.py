@@ -1,9 +1,12 @@
-class Solution(object):
+
+class Solution:
     def toggleLightBulbs(self, bulbs):
-        list1 = []
-        for num in bulbs:
-            if num in list1:
-                list1.remove(num)
+        on = set()
+
+        for bulb in bulbs:
+            if bulb in on:
+                on.remove(bulb)
             else:
-                list1.append(num)
-        return sorted(list1)
+                on.add(bulb)
+
+        return sorted(on)
