@@ -1,14 +1,11 @@
 class Solution(object):
     def findMaxConsecutiveOnes(self, nums):
-        concount=0
-        maxcount=0
-        for i in range(len(nums)):
-            if nums[i]==1:
-                concount+=1
-                if concount>maxcount:
-                    maxcount=concount
+        max_count =0
+        count = 0 
+        for num in nums:
+            if num ==0:
+                max_count = max(max_count, count)
+                count =0
             else:
-                concount=0
-
-        return maxcount  
-        
+                count +=1
+        return max(max_count, count)
