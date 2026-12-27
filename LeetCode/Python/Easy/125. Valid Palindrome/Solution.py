@@ -1,9 +1,5 @@
 class Solution(object):
     def isPalindrome(self, s):
-        
-        cleaned_string = ""
-
-        for ch in s:
-            if ch.isalnum():
-                cleaned_string += ch.lower()
-        return cleaned_string == cleaned_string[::-1]
+        s = s.lower()
+        s_base = "".join([i for i in s if i.isalnum()])
+        return s_base == s_base[::-1]
