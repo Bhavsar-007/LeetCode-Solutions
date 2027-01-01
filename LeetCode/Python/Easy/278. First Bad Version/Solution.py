@@ -3,6 +3,13 @@
 
 class Solution:
     def firstBadVersion(self, n: int) -> int:
-        for i in range(1,n+1):
-            if isBadVersion(i) == True:
-                return i
+        l , r = 1, n
+
+        while l < r :
+            mid = l + (r - l) //2
+
+            if isBadVersion(mid):
+                r = mid
+            else:
+                l = mid + 1
+        return l
