@@ -1,23 +1,24 @@
 class Solution(object):
     def searchRange(self, nums, target):
-        l,r = 0 , len(nums)-1
-        lst = [-1,-1]
-        while l <= r:
-            m = (l+r)//2
-            
-            if nums[m] == target:
-                start =m 
-                while start > 0 and nums[start - 1] == target:
-                    start -= 1
-                end = m
+        def find_bound(find_first):
+            l, r = 0, len(nums) - 1
+            bound = -1
+            while l <= r:
+                m = l + (r - l) // 2
+                if nums[m] == target:
+                    bound = m
+                    if find_first:
+                        r = m - 1   
+                    else:
+                        l = m + 1 
+                elif nums[m] < target:
+                    l = m + 1
+                else:
+                    r = m - 1
+            return bound
 
-                while end +1 < len(nums) and nums[end +1] == target:
-                    end +=1
-                lst[0] = start
-                lst[1] = end
-                return lst
-            elif nums[m] > target:
-                r = m -1 
-            else:
-                l = m +1
-        return lst
+        first = find_bound(True)
+        if first == -1:
+            return [-1, -1]
+        last = find_bound(False)
+        return [first, last]
